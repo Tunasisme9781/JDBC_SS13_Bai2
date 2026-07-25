@@ -1,23 +1,121 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Employee[] employees = new Employee[10];
-        employees[0] = new FullTimeEmployee("NV001","Nguyen Van A",20000000);
-        employees[1] = new FullTimeEmployee("NV002","Nguyen Van B",15000000);
-        employees[2] = new PartTimeEmployee("NV001","Nguyen Thi C",220,25000);
-        for (int i = 0; i < employees.length; i++) {
-            System.out.println("");
-            if(employees[i] != null) {
-                employees[i].showInfo();
-                System.out.printf("Salary: %.0f%n",employees[i].calculateSalary());
-                if(employees[i] instanceof FullTimeEmployee) {
-                    double salary;
-                    salary = ((FullTimeEmployee) employees[i]).calculateBonus();
-                    System.out.println("Bonus Salary: " + salary);
-                }
-                else System.out.println("Not bonus");
+        Scanner sc = new Scanner(System.in);
+        Device[] devices = new Device[10];
+        Device smartphone = new SmartPhone();
+        Device laptop = new Laptop();
+        Device television = new Television();
+        boolean isExist;
+        do {
+            System.out.println("------ MENU DEVICES MANAGEMENT ------");
+            System.out.println("1. SmartPhone");
+            System.out.println("2. Television");
+            System.out.println("3. Laptop");
+            System.out.println("4. Thoát");
+            System.out.print("Lựa chọn: ");
+            int choice = Integer.parseInt(sc.nextLine());
+            switch (choice) {
+                case 1:
+                    do {
+                         isExist = false;
+                        System.out.println("------ MENU DEVICES MANAGEMENT ------");
+                        System.out.println("1. Sạc");
+                        System.out.println("2. kết nối wifi");
+                        System.out.println("3. Tắt");
+                        System.out.println("4. Bật");
+                        System.out.println("5. Thoát");
+                        int choiceAction = Integer.parseInt(sc.nextLine());
+                        switch (choiceAction) {
+                            case 1:
+                                ((SmartPhone) smartphone).charge();
+                                break;
+                            case 2:
+                                ((SmartPhone) smartphone).connectWifi();
+                                break;
+                            case 3:
+                                smartphone.turnOff();
+                                break;
+                            case 4:
+                                 smartphone.turnOn();
+                                break;
+                            case 5:
+                                isExist = true;
+                                System.out.println("Đang thoát...");
+                                break;
+                        }
+                    } while (!isExist);
+                    break;
+                case 2:
+                    do {
+                        isExist = false;
+                        System.out.println("------ MENU DEVICES MANAGEMENT ------");
+                        System.out.println("1. Sạc");
+                        System.out.println("2. kết nối wifi");
+                        System.out.println("3. Tắt");
+                        System.out.println("4. Bật");
+                        System.out.println("5. Thoát");
+                        int choiceAction = Integer.parseInt(sc.nextLine());
+                        switch (choiceAction) {
+                            case 1:
+                                System.out.println("Không thể sạc!");
+                                break;
+                            case 2:
+                                ((Television) television).connectWifi();
+                                break;
+                            case 3:
+                                television.turnOff();
+                                break;
+                            case 4:
+                                television.turnOn();
+                                break;
+                            case 5:
+                                isExist = true;
+                                System.out.println("Đang thoát...");
+                                break;
+                        }
+                    } while (!isExist);
+                    break;
+                case 3:
+                    do {
+                        isExist = false;
+                        System.out.println("------ MENU DEVICES MANAGEMENT ------");
+                        System.out.println("1. Sạc");
+                        System.out.println("2. kết nối wifi");
+                        System.out.println("3. Tắt");
+                        System.out.println("4. Bật");
+                        System.out.println("5. Thoát");
+                        int choiceAction = Integer.parseInt(sc.nextLine());
+                        switch (choiceAction) {
+                            case 1:
+                                ((Laptop) laptop).charge();
+                                break;
+                            case 2:
+                                ((Laptop) laptop).connectWifi();
+                                break;
+                            case 3:
+                                laptop.turnOff();
+                                break;
+                            case 4:
+                                laptop.turnOn();
+                                break;
+                            case 5:
+                                isExist = true;
+                                System.out.println("Đang thoát...");
+                                break;
+                        }
+                    } while (!isExist);
+                    break;
+                case 4:
+                    System.out.println("Đang thoát chương trình...");
+                    System.exit(0);
+                    break;
+                    default:
+                        System.out.println("Vui lòng nhập đúng lựa chọn! ");
             }
-        }
-
-
+        } while (true);
     }
+
+
 }
