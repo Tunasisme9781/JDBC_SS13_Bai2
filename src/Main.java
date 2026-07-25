@@ -1,120 +1,153 @@
 import java.util.Scanner;
 
 public class Main {
+    public static boolean isExit;
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Device[] devices = new Device[10];
-        Device smartphone = new SmartPhone();
-        Device laptop = new Laptop();
-        Device television = new Television();
-        boolean isExist;
-        do {
-            System.out.println("------ MENU DEVICES MANAGEMENT ------");
-            System.out.println("1. SmartPhone");
-            System.out.println("2. Television");
-            System.out.println("3. Laptop");
-            System.out.println("4. Thoát");
-            System.out.print("Lựa chọn: ");
-            int choice = Integer.parseInt(sc.nextLine());
+        Staff[] staff = new Staff[10];
+        Staff staffs;
+        Staff staffAdmin = new AdminStaff();
+        Staff staffLecturer = new Lecturer();
+        int choice;
+        int staffIndex = 0;
+
+
+        while (true) {
+            System.out.println("----------- MENU STAFF MANAGEMENT -----------");
+            System.out.println("1. Thêm mới");
+            System.out.println("2. Hiển thị danh sách");
+            System.out.println("3. Cập nhật");
+            System.out.println("4. Xóa");
+            System.out.println("5. Thoát");
+            System.out.print("Lựa chọn của bạn: ");
+            choice = Integer.parseInt(sc.nextLine());
             switch (choice) {
                 case 1:
                     do {
-                         isExist = false;
-                        System.out.println("------ MENU DEVICES MANAGEMENT ------");
-                        System.out.println("1. Sạc");
-                        System.out.println("2. kết nối wifi");
-                        System.out.println("3. Tắt");
-                        System.out.println("4. Bật");
-                        System.out.println("5. Thoát");
-                        int choiceAction = Integer.parseInt(sc.nextLine());
-                        switch (choiceAction) {
+                        isExit = false;
+                        System.out.println("-------- LỰA CHỌN ĐỐI TƯỢNG THÊM MỚI -------");
+                        System.out.println("1. Giảng viên");
+                        System.out.println("2, Nhân viên");
+                        System.out.println("3. Thoát");
+                        System.out.print("Lựa chọn của bạn: ");
+                        choice = Integer.parseInt(sc.nextLine());
+                        switch (choice) {
                             case 1:
-                                ((SmartPhone) smartphone).charge();
+                                staff[staffIndex] = new Lecturer();
+                                ((Lecturer) staff[staffIndex]).inputData(sc, staff, staffIndex);
+                                staffIndex++;
                                 break;
                             case 2:
-                                ((SmartPhone) smartphone).connectWifi();
+                                staff[staffIndex] = new AdminStaff();
+                                ((AdminStaff) staff[staffIndex]).inputData(sc, staff, staffIndex);
+                                staffIndex++;
                                 break;
                             case 3:
-                                smartphone.turnOff();
-                                break;
-                            case 4:
-                                 smartphone.turnOn();
-                                break;
-                            case 5:
-                                isExist = true;
                                 System.out.println("Đang thoát...");
+                                isExit = true;
                                 break;
+                            default:
+                                System.out.println("Vui lòng lựa chọn đúng!");
                         }
-                    } while (!isExist);
+                    } while (!isExit);
+
                     break;
                 case 2:
                     do {
-                        isExist = false;
-                        System.out.println("------ MENU DEVICES MANAGEMENT ------");
-                        System.out.println("1. Sạc");
-                        System.out.println("2. kết nối wifi");
-                        System.out.println("3. Tắt");
-                        System.out.println("4. Bật");
-                        System.out.println("5. Thoát");
-                        int choiceAction = Integer.parseInt(sc.nextLine());
-                        switch (choiceAction) {
+                        isExit = false;
+                        System.out.println("\n------ CHỌN ĐỐI TƯỢNG HIỂN THỊ DANH SÁCH ------");
+                        System.out.println("1. Giảng viên");
+                        System.out.println("2, Nhân viên");
+                        System.out.println("3. Thoát");
+                        System.out.print("Lựa chọn của bạn: ");
+                        choice = Integer.parseInt(sc.nextLine());
+                        switch (choice) {
                             case 1:
-                                System.out.println("Không thể sạc!");
+                                System.out.println("------ DANH SÁCH GIẢNG VIÊN ------");
+                                for(int i = 0; i<staffIndex; i++){
+                                    if(staff[i] instanceof Lecturer){
+                                        ((Lecturer) staff[i]).displayData(sc, staff, i);
+                                    }
+
+                                }
                                 break;
                             case 2:
-                                ((Television) television).connectWifi();
+                                System.out.println("------ DANH SÁCH NHÂN VIÊN ------");
+                                for(int i = 0; i<staffIndex; i++){
+                                    if(staff[i] instanceof AdminStaff){
+                                        ((AdminStaff) staff[i]).displayData(sc, staff, i);
+                                    }
+
+                                }
                                 break;
                             case 3:
-                                television.turnOff();
-                                break;
-                            case 4:
-                                television.turnOn();
-                                break;
-                            case 5:
-                                isExist = true;
                                 System.out.println("Đang thoát...");
+                                isExit = true;
                                 break;
+                            default:
+                                System.out.println("Vui lòng lựa chọn đúng!");
                         }
-                    } while (!isExist);
+                    } while (!isExit);
+
                     break;
                 case 3:
                     do {
-                        isExist = false;
-                        System.out.println("------ MENU DEVICES MANAGEMENT ------");
-                        System.out.println("1. Sạc");
-                        System.out.println("2. kết nối wifi");
-                        System.out.println("3. Tắt");
-                        System.out.println("4. Bật");
-                        System.out.println("5. Thoát");
-                        int choiceAction = Integer.parseInt(sc.nextLine());
-                        switch (choiceAction) {
+                        isExit = true;
+                        System.out.println("\n------ CHỌN ĐỐI TƯỢNG CẬP NHẬT ------");
+                        System.out.println("1. Giảng viên");
+                        System.out.println("2, Nhân viên");
+                        System.out.println("3. Thoát");
+                        System.out.println("(* Lưu ý không thể cập nhật ID!)");
+                        System.out.print("Lựa chọn của bạn: ");
+                        choice = Integer.parseInt(sc.nextLine());
+                        switch (choice) {
                             case 1:
-                                ((Laptop) laptop).charge();
+                                isExit = false;
+                                ((Lecturer) staffLecturer).upDate(sc, staff, staffIndex);
                                 break;
                             case 2:
-                                ((Laptop) laptop).connectWifi();
+                                isExit = false;
+                                ((AdminStaff) staffAdmin).upDate(sc, staff, staffIndex);
                                 break;
                             case 3:
-                                laptop.turnOff();
-                                break;
-                            case 4:
-                                laptop.turnOn();
-                                break;
-                            case 5:
-                                isExist = true;
                                 System.out.println("Đang thoát...");
                                 break;
+                            default:
+                                System.out.println("Vui lòng lựa chọn đúng!");
                         }
-                    } while (!isExist);
+                    } while (!isExit);
                     break;
                 case 4:
-                    System.out.println("Đang thoát chương trình...");
-                    System.exit(0);
+                    do {
+                        boolean isValid = false;
+                        System.out.print("Nhập ID cần xóa: ");
+                        isExit = true;
+                        String idAdmin = sc.nextLine();
+                        if (idAdmin == null || idAdmin.trim().isEmpty()) {
+                            System.out.println("ID không được để trống! Nhập lại.");
+                            isExit = false;
+                        }
+                        for (int i = 0; i < staffIndex; i++) {
+                            if (staff[i].getId().equals(idAdmin)) {
+                                isValid = true;
+                            }
+                        }
+                        if (!isValid) {
+                            System.out.println("ID không tồn tại! Nhập lại.");
+                            isExit = false;
+                        } else {
+                            for (int i = 0; i < staffIndex; i++) {
+                                staff[i] = staff[i+1];
+                            }
+                            staffIndex--;
+                        }
+
+                    }while (!isExit);
                     break;
-                    default:
-                        System.out.println("Vui lòng nhập đúng lựa chọn! ");
+                case 5:
+                    break;
             }
-        } while (true);
+        }
     }
 
 
