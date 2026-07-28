@@ -15,20 +15,34 @@ public class AttendanceManager implements Manage<Student> {
 
     @Override
     public void delete(int index) {
-        Student student = findStudentById();
-        if (student != null) {
-            students.remove(student);
-            System.out.println("Xóa sinh viên thành công!");
+        if(students.size() <= 0) {
+            System.out.println("Danh sách trống!");
         }
+        else{
+            Student student = findStudentById();
+            if (student != null) {
+                students.remove(student);
+                System.out.println("Xóa sinh viên thành công!");
+            }
+        }
+
+
     }
 
     @Override
     public void update(int index, Student item) {
-        Student student = findStudentById();
-        if (student != null) {
-            student.inputData(sc);
-            System.out.println("Cập nhật sinh viên thành công!");
+        if(students.size() <= 0) {
+            System.out.println("Danh sách trống!");
         }
+        else {
+            Student student = findStudentById();
+            if (student != null) {
+                student.inputData(sc);
+                System.out.println("Cập nhật sinh viên thành công!");
+            }
+        }
+
+
     }
 
     @Override
